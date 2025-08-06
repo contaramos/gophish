@@ -20,6 +20,7 @@ type User struct {
 	ApiKey                 string    `json:"api_key" sql:"not null;unique"`
 	Role                   Role      `json:"role" gorm:"association_autoupdate:false;association_autocreate:false"`
 	RoleID                 int64     `json:"-"`
+	CompanyID              int64     `json:"company_id"`
 	PasswordChangeRequired bool      `json:"password_change_required"`
 	AccountLocked          bool      `json:"account_locked"`
 	LastLogin              time.Time `json:"last_login"`
